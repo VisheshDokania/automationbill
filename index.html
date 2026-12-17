@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zapier vs Make vs n8n vs Activepieces Cost Calculator (Dec 2026) — AutomationBill</title>
+<meta name="description" content="Enter your workflows, steps and runs. See the real monthly and annual cost of Zapier, Make, n8n Cloud, self-hosted n8n and Activepieces — prices verified 18 Dec 2026.">
+<link rel="canonical" href="https://visheshdokania.github.io/automationbill/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What will your automations actually cost? Zapier vs Make vs n8n vs Activepieces">
+<meta property="og:description" content="Free calculator: tasks vs credits vs executions, explained with your own numbers. Prices verified Dec 2026.">
+<meta property="og:image" content="preview-desktop.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AutomationBill — Automation Cost Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare the real monthly cost of Zapier, Make, n8n Cloud, self-hosted n8n and Activepieces for your workflows."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is n8n cheaper than Make?","acceptedAnswer":{"@type":"Answer","text":"Usually, once workflows have many steps. n8n bills per execution (a whole workflow run), while Make bills a credit for every module action. A 10-step workflow costs 10 Make credits but 1 n8n execution. For very small 2–3 step automations, Make's Core plan is often cheaper."}},{"@type":"Question","name":"How does Zapier count tasks?","acceptedAnswer":{"@type":"Answer","text":"Zapier counts one task for each successful action step. The trigger is free, so a 5-step Zap (1 trigger + 4 actions) uses 4 tasks per run. The Free plan is limited to two-step Zaps and 100 tasks a month."}},{"@type":"Question","name":"How much does self-hosting n8n really cost?","acceptedAnswer":{"@type":"Answer","text":"The Community Edition is free to license. You pay for a server — roughly $7–31 a month for around 10,000 executions — plus your own time for updates, backups and monitoring. Enter your hourly rate in the calculator to see the true cost."}},{"@type":"Question","name":"How does Activepieces bill?","acceptedAnswer":{"@type":"Answer","text":"Activepieces charges one credit per run regardless of how many steps it has (AI steps cost extra). Plus is $20/month for 10,000 credits, with overage at $0.007 per credit."}},{"@type":"Question","name":"How current are these prices?","acceptedAnswer":{"@type":"Answer","text":"Every price was read from the vendors' pricing pages on 18 December 2026. Vendors change prices often — always confirm on their site before buying."}}]}</script>
+<!-- Vercel Web Analytics. Loads /_vercel/insights/script.js only on a deployed host (never on localhost/file://),
+     and only if it responds OK, so nothing errors before Analytics is enabled in the Vercel project. -->
+<script>
+(function () {
+  var h = location.hostname;
+  if (location.protocol === "file:" || h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h === "") return;
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  try {
+    fetch("/_vercel/insights/script.js", { method: "HEAD", cache: "no-store" }).then(function (r) {
+      if (!r.ok) return;
+      var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s);
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="./"><span class="logo">⚡</span> AutomationBill</a>
+    <span class="badge">Prices verified <time datetime="2026-12-18">18 Dec 2026</time></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>What will your automations <em>actually</em> cost?</h1>
+    <p class="lede">Zapier bills <b>tasks</b>, Make bills <b>credits</b>, n8n bills <b>executions</b>. Enter your workflows once and compare the real bill — monthly and annual — across all five options.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card inputs" aria-label="Your workload">
+      <div class="presets" role="group" aria-label="Presets">
+        <button data-preset="indie">Indie solopreneur</button>
+        <button data-preset="agency">Agency · 10 clients</button>
+        <button data-preset="saas">SaaS ops · 100k runs</button>
+        <button data-preset="poll">Poll every 5 min</button>
+      </div>
+
+      <label class="field"><span>Active workflows <output id="o-w"></output></span>
+        <input type="range" id="w" min="1" max="100" step="1" value="5"></label>
+      <label class="field"><span><span>Steps per workflow <small>(incl. trigger)</small></span> <output id="o-s"></output></span>
+        <input type="range" id="s" min="2" max="30" step="1" value="5"></label>
+      <label class="field"><span>Runs per workflow / month <output id="o-r"></output></span>
+        <input type="range" id="r" min="0" max="1000" step="1" value="500"></label>
+
+      <div class="totals" id="totals"></div>
+
+      <div class="seg" role="radiogroup" aria-label="Billing">
+        <button data-bill="annual" class="on">Billed annually</button>
+        <button data-bill="monthly">Billed monthly</button>
+      </div>
+
+      <details class="adv">
+        <summary>Self-hosting assumptions (server + your upkeep time)</summary>
+        <label class="field compact"><span>VPS cost ($/mo) <output id="o-vps"></output></span>
+          <input type="range" id="vps" min="4" max="60" step="1" value="7"></label>
+        <label class="field compact"><span>Upkeep hours / month <output id="o-hrs"></output></span>
+          <input type="range" id="hrs" min="0" max="10" step="0.5" value="1.5"></label>
+        <label class="field compact"><span>Your hourly rate ($) <output id="o-rate"></output></span>
+          <input type="range" id="rate" min="0" max="150" step="5" value="25"></label>
+      </details>
+      <button id="share" class="share">🔗 Copy shareable link</button>
+    </div>
+
+    <div class="card results" aria-live="polite">
+      <div class="res-head"><h2>Monthly cost</h2><span id="winner" class="winner"></span></div>
+      <div id="bars" class="bars"></div>
+      <table class="tbl">
+        <thead><tr><th>Platform</th><th>Usage</th><th>Plan</th><th class="num">/ month</th><th class="num">/ year</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="fine" id="fine"></p>
+    </div>
+  </section>
+
+  <section class="card chart-card">
+    <div class="res-head"><h2>Break-even: cost as your volume grows</h2><span class="muted">at <b id="c-steps"></b> steps per run · log scale · gaps = contact sales</span></div>
+    <div id="chart" class="chart" role="img" aria-label="Line chart of monthly cost versus runs per month"></div>
+    <div id="legend" class="legend"></div>
+  </section>
+
+  <section class="card explain">
+    <h2>Why Make and n8n bill so differently</h2>
+    <div class="ex-grid">
+      <div><h3>Make — per module action</h3><p>Every module that runs uses a credit, <b>including the trigger</b>. A 10-step scenario run 1,000 times = <b>10,000 credits</b>. Polling triggers burn credits even when nothing new arrives.</p></div>
+      <div><h3>n8n — per workflow run</h3><p>One execution covers the whole workflow, however many steps or items. The same 10-step workflow run 1,000 times = <b>1,000 executions</b>. Self-hosting removes the execution cap entirely.</p></div>
+      <div><h3>Zapier — per action</h3><p>Triggers are free; each successful action is a task. The same workflow = <b>9,000 tasks</b>. Zapier's premium is its 8,000+ app catalogue and ease of use.</p></div>
+      <div><h3>Activepieces — per run</h3><p>Like n8n, a run is one credit regardless of steps. Overage is a flat $0.007/credit, so bills grow smoothly instead of jumping tiers.</p></div>
+    </div>
+    <p class="muted">Rule of thumb: the more steps per run, the more per-execution pricing (n8n, Activepieces) wins. Tiny 2-step automations are often cheapest on Make Core or Zapier Free.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>FAQ</h2>
+    <details><summary>Is n8n cheaper than Make?</summary><p>Usually, once workflows have many steps. n8n bills per execution (a whole workflow run), while Make bills a credit for every module action. A 10-step workflow costs 10 Make credits but 1 n8n execution. For very small 2–3 step automations, Make's Core plan is often cheaper.</p></details>
+    <details><summary>How does Zapier count tasks?</summary><p>Zapier counts one task for each successful action step. The trigger is free, so a 5-step Zap (1 trigger + 4 actions) uses 4 tasks per run. The Free plan is limited to two-step Zaps and 100 tasks a month.</p></details>
+    <details><summary>How much does self-hosting n8n really cost?</summary><p>The Community Edition is free to license. You pay for a server — roughly $7–31 a month for around 10,000 executions — plus your own time for updates, backups and monitoring. Enter your hourly rate in the calculator to see the true cost.</p></details>
+    <details><summary>How does Activepieces bill?</summary><p>Activepieces charges one credit per run regardless of how many steps it has (AI steps cost extra). Plus is $20/month for 10,000 credits, with overage at $0.007 per credit.</p></details>
+    <details><summary>How current are these prices?</summary><p>Every price was read from the vendors' pricing pages on 18 December 2026. Vendors change prices often — always confirm on their site before buying.</p></details>
+  </section>
+
+  <section class="card sources">
+    <h2>Sources &amp; method</h2>
+    <ul id="sources"></ul>
+    <p class="muted">Estimates are labelled. Excludes AI-step surcharges, premium connectors and taxes. Not affiliated with any vendor.</p>
+  </section>
+</main>
+<footer class="wrap foot">© 2026 AutomationBill · Built for builders comparing automation tools</footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js" defer></script>
+</body>
+</html>

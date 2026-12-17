@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "verified_on": "2026-12-18",
+    "currency": "USD",
+    "eur_to_usd": 1.0711,
+    "eur_to_usd_note": "ECB euro reference rate for 17 Dec 2026: EUR 1 = USD 1.0711 (ecb.europa.eu eurofxref-daily). Used only to convert n8n Cloud EUR prices. Re-checked 18 Dec 2026.",
+    "sources": [
+      {
+        "name": "Zapier",
+        "url": "https://zapier.com/pricing.md",
+        "fetched": "2026-12-18",
+        "status": "Verified (official)"
+      },
+      {
+        "name": "Make",
+        "url": "https://www.make.com/pricing",
+        "fetched": "2026-12-18",
+        "status": "US list price (annual, 10k credits). Make shows different prices by country."
+      },
+      {
+        "name": "Make monthly vs annual + country lists",
+        "url": "https://www.saasswitcher.com/blog/make-pricing",
+        "fetched": "2026-12-18",
+        "status": "Third-party, read from Make page 2026-11-16"
+      },
+      {
+        "name": "n8n Cloud",
+        "url": "https://n8n.io/pricing/",
+        "fetched": "2026-12-18",
+        "status": "Verified (official, annual Starter/Pro)"
+      },
+      {
+        "name": "n8n monthly + 50k Pro + VPS range",
+        "url": "https://lizard.build/blog/n8n-pricing",
+        "fetched": "2026-12-18",
+        "status": "Third-party, checked 2026-11-22"
+      },
+      {
+        "name": "Activepieces",
+        "url": "https://www.activepieces.com/pricing",
+        "fetched": "2026-12-18",
+        "status": "Verified (official)"
+      }
+    ]
+  },
+  "zapier": {
+    "unit": "task",
+    "unit_rule": "Each successful action uses 1 task; the trigger is free. Free plan = 2-step Zaps only.",
+    "free": {
+      "tasks": 100,
+      "max_steps": 2
+    },
+    "tiers": [
+      [
+        750,
+        19.99,
+        29.99
+      ],
+      [
+        1500,
+        39,
+        58.5
+      ],
+      [
+        2000,
+        49,
+        73.5
+      ],
+      [
+        5000,
+        89,
+        133.5
+      ],
+      [
+        10000,
+        129,
+        193.5
+      ],
+      [
+        20000,
+        189,
+        283.5
+      ],
+      [
+        50000,
+        289,
+        433.5
+      ],
+      [
+        100000,
+        489,
+        733.5
+      ],
+      [
+        200000,
+        769,
+        1149
+      ],
+      [
+        300000,
+        1069,
+        1599
+      ],
+      [
+        400000,
+        1269,
+        1899
+      ],
+      [
+        500000,
+        1499,
+        2199
+      ],
+      [
+        750000,
+        1999,
+        2999
+      ],
+      [
+        1000000,
+        2199,
+        3299
+      ],
+      [
+        1250000,
+        2599,
+        3899
+      ],
+      [
+        1500000,
+        2999,
+        4499
+      ],
+      [
+        1750000,
+        3199,
+        4799
+      ],
+      [
+        2000000,
+        3389,
+        5099
+      ]
+    ],
+    "tiers_columns": [
+      "tasks_per_month",
+      "pro_annual_per_month",
+      "pro_monthly_per_month"
+    ]
+  },
+  "make": {
+    "unit": "credit",
+    "unit_rule": "Each module action (including the trigger) uses 1 credit. Polling triggers use credits even when they find nothing.",
+    "free": {
+      "credits": 1000,
+      "note": "15-minute minimum schedule interval"
+    },
+    "core_per_1k_annual": 1.2,
+    "pro_per_1k_annual": 2.1,
+    "teams_per_1k_annual": 3.8,
+    "min_paid_credits": 10000,
+    "round_to": 10000,
+    "monthly_multiplier": 1.3333,
+    "note": "[Estimate] Make sells discrete credit tiers; we scale at Make's published per-1,000-credit rate, rounded up to 10k blocks. Monthly billing ≈ +33% (US list: Core $16 vs $12)."
+  },
+  "n8n_cloud": {
+    "unit": "execution",
+    "unit_rule": "One execution = one full workflow run, regardless of step count.",
+    "tiers": [
+      {
+        "plan": "Starter",
+        "executions": 2500,
+        "annual_eur": 20,
+        "monthly_eur": 24
+      },
+      {
+        "plan": "Pro 10k",
+        "executions": 10000,
+        "annual_eur": 50,
+        "monthly_eur": 60
+      },
+      {
+        "plan": "Pro 50k",
+        "executions": 50000,
+        "annual_eur": 121,
+        "monthly_eur": 145
+      }
+    ],
+    "above_max": "Business (€667/mo, self-hosted) or Enterprise — talk to sales"
+  },
+  "n8n_self": {
+    "unit": "execution",
+    "unit_rule": "Community Edition is free to license; you pay for the server and your upkeep time.",
+    "default_vps_usd": 7,
+    "vps_range_usd": [
+      7,
+      31
+    ],
+    "note": "[Estimate] $7–31/mo hosting range for ~10k executions/mo from lizard.build (Nov 2026). Heavy workloads need a bigger server. [Assumption] one small VPS per ~100k light executions/month; default upkeep 1.5 h/mo at $25/h (user-editable) so self-hosting isn't shown as free.",
+    "executions_per_server": 100000,
+    "default_upkeep_hours": 1.5,
+    "default_hourly_rate_usd": 25
+  },
+  "activepieces": {
+    "unit": "credit",
+    "unit_rule": "One run = 1 credit regardless of steps (non-AI steps). AI steps cost extra.",
+    "free": {
+      "credits": 1000
+    },
+    "plans": [
+      {
+        "plan": "Plus",
+        "credits": 10000,
+        "monthly": 20,
+        "annual": 16.67,
+        "overage_per_credit": 0.007
+      },
+      {
+        "plan": "Team",
+        "credits": 50000,
+        "monthly": 200,
+        "annual": 166.67,
+        "overage_per_credit": 0.007
+      }
+    ],
+    "note": "Annual = 'save 2 months' (10/12 of monthly)."
+  }
+}
