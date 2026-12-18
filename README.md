@@ -7,17 +7,24 @@ The platforms bill differently:
 
 - **Zapier** bills *tasks*: one per successful action step (the trigger is free).
 - **Make** bills *credits*: one per module action, including the trigger. Polling triggers use credits even when they find nothing.
-- **n8n** bills *executions*: one per full workflow run, whatever the step count.
+- **n8n** bills *executions*: one per full workflow run, whatever the step count or how many rows it loops over.
 - **Activepieces** bills *credits*: one per run, whatever the step count (AI steps cost extra).
 
-So the cheapest tool depends on how many steps your workflows have and how often they run.
+So the cheapest tool depends on how many steps your workflows have, how often they run, and whether each run fans out over a batch of rows.
+
+### Batch and retries
+Both default off (1 item per run, 0% retries), which leaves the original totals unchanged.
+
+- **Items per run.** With two or more actions, the first action is the fetch (once per run) and every later action runs once per item on Zapier and Make. One action on its own runs once per item. n8n Cloud, self-hosted n8n, and Activepieces still count one execution per run. Example: 1,000 runs that fetch 50 rows and then run 2 actions per row (4 steps including the trigger) = 100,000 per-item actions on top of 1,000 fetches.
+- **Retry rate.** The share of runs attempted once more. Zapier and Make replay the failed step only (one extra task or credit per item when that step is in the batch). n8n and Activepieces add one full execution per retried run — a webhook redelivery or an execution retry, not an in-node retry inside the same n8n run. Self-hosted server size follows that execution count; upkeep hours do not.
 
 ## Features
 - Inputs: workflows, steps per run, runs per month, plus four presets
+- Optional batch size and retry rate, collapsed so the simple case stays uncluttered
 - Monthly vs annual billing toggle
 - Ranked cost bars, plan/usage table and a log-scale break-even chart
 - Self-hosted n8n includes server cost plus an editable upkeep time and hourly rate
-- Shareable URLs that carry your numbers (e.g. `?w=40&s=8&r=1000&b=a`)
+- Shareable URLs that carry your numbers (e.g. `?w=40&s=8&r=1000&b=a&i=50&ret=10`). Links from before batch support still open at 1 item and 0% retries.
 
 ## Files
 - `index.html`, `styles.css`, `app.js` — the site (no build step, no dependencies)
@@ -29,3 +36,5 @@ Prices were read from the vendors' pricing pages on 18 December 2026. n8n Cloud 
 
 ## Run locally
 Serve the folder with any static server, e.g. `python3 -m http.server 8080`, then open http://localhost:8080/.
+
+The site itself is static — Vercel serves these files directly. `npm test` runs the unit tests and `npm run build` typechecks `pricing.js` and `app.js` without emitting a bundle.
