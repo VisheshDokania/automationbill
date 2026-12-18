@@ -37,4 +37,4 @@ Prices were read from the vendors' pricing pages on 18 December 2026. n8n Cloud 
 ## Run locally
 Serve the folder with any static server, e.g. `python3 -m http.server 8080`, then open http://localhost:8080/.
 
-The site itself is static — Vercel serves these files directly. `npm test` runs the unit tests and `npm run build` typechecks `pricing.js` and `app.js` without emitting a bundle.
+The site itself is static. `npm test` runs the unit tests. `npm run build` typechecks `pricing.js` and `app.js`, then copies the site into `public/` for Vercel. To preview locally, serve the repo root with any static server, for example `python3 -m http.server 8080`.
