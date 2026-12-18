@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zapier vs Make vs n8n vs Activepieces Cost Calculator (Dec 2026) — AutomationBill</title>
-<meta name="description" content="Enter your workflows, steps and runs. See the real monthly and annual cost of Zapier, Make, n8n Cloud, self-hosted n8n and Activepieces — prices verified 18 Dec 2026.">
+<meta name="description" content="Enter your workflows, steps, runs, and optional batch size. See the real monthly and annual cost of Zapier, Make, n8n Cloud, self-hosted n8n and Activepieces — prices verified 18 Dec 2026.">
 <link rel="canonical" href="https://automationbill.vercel.app/">
 <meta property="og:url" content="https://automationbill.vercel.app/">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AutomationBill — Automation Cost Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare the real monthly cost of Zapier, Make, n8n Cloud, self-hosted n8n and Activepieces for your workflows."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is n8n cheaper than Make?","acceptedAnswer":{"@type":"Answer","text":"Usually, once workflows have many steps. n8n bills per execution (a whole workflow run), while Make bills a credit for every module action. A 10-step workflow costs 10 Make credits but 1 n8n execution. For very small 2–3 step automations, Make's Core plan is often cheaper."}},{"@type":"Question","name":"How does Zapier count tasks?","acceptedAnswer":{"@type":"Answer","text":"Zapier counts one task for each successful action step. The trigger is free, so a 5-step Zap (1 trigger + 4 actions) uses 4 tasks per run. The Free plan is limited to two-step Zaps and 100 tasks a month."}},{"@type":"Question","name":"How much does self-hosting n8n really cost?","acceptedAnswer":{"@type":"Answer","text":"The Community Edition is free to license. You pay for a server — roughly $7–31 a month for around 10,000 executions — plus your own time for updates, backups and monitoring. Enter your hourly rate in the calculator to see the true cost."}},{"@type":"Question","name":"How does Activepieces bill?","acceptedAnswer":{"@type":"Answer","text":"Activepieces charges one credit per run regardless of how many steps it has (AI steps cost extra). Plus is $20/month for 10,000 credits, with overage at $0.007 per credit."}},{"@type":"Question","name":"How current are these prices?","acceptedAnswer":{"@type":"Answer","text":"Every price was read from the vendors' pricing pages on 18 December 2026. Vendors change prices often — always confirm on their site before buying."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is n8n cheaper than Make?","acceptedAnswer":{"@type":"Answer","text":"Usually, once workflows have many steps. n8n bills per execution (a whole workflow run), while Make bills a credit for every module action. A 10-step workflow costs 10 Make credits but 1 n8n execution. For very small 2–3 step automations, Make's Core plan is often cheaper."}},{"@type":"Question","name":"How does Zapier count tasks?","acceptedAnswer":{"@type":"Answer","text":"Zapier counts one task for each successful action step. The trigger is free, so a 5-step Zap (1 trigger + 4 actions) uses 4 tasks per run. The Free plan is limited to two-step Zaps and 100 tasks a month."}},{"@type":"Question","name":"How much does self-hosting n8n really cost?","acceptedAnswer":{"@type":"Answer","text":"The Community Edition is free to license. You pay for a server — roughly $7–31 a month for around 10,000 executions — plus your own time for updates, backups and monitoring. Enter your hourly rate in the calculator to see the true cost."}},{"@type":"Question","name":"How does Activepieces bill?","acceptedAnswer":{"@type":"Answer","text":"Activepieces charges one credit per run regardless of how many steps it has (AI steps cost extra). Plus is $20/month for 10,000 credits, with overage at $0.007 per credit."}},{"@type":"Question","name":"How current are these prices?","acceptedAnswer":{"@type":"Answer","text":"Every price was read from the vendors' pricing pages on 18 December 2026. Vendors change prices often — always confirm on their site before buying."}},{"@type":"Question","name":"How do batches and retries change the bill?","acceptedAnswer":{"@type":"Answer","text":"Items per run defaults to 1 and the retry rate defaults to 0%, which keeps a simple workflow on the original totals. With more than one action, the first action is the fetch and counts once. Each later action counts once per item on Zapier and Make. n8n Cloud, self-hosted n8n, and Activepieces still charge one execution for the whole run. 1,000 runs that fetch 50 rows and then perform 2 actions per row (4 steps including the trigger) produce 100,000 per-item actions on top of 1,000 fetches. The retry rate is the share of runs attempted once more. Zapier and Make add a replay of the failed step only, including once per item when that step is in the batch. n8n and Activepieces add one full extra execution per retried run. An in-node retry that stays inside a single n8n execution is not added."}}]}</script>
 <!-- Vercel Web Analytics -->
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -34,7 +34,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>What will your automations <em>actually</em> cost?</h1>
-    <p class="lede">Zapier bills <b>tasks</b>, Make bills <b>credits</b>, n8n bills <b>executions</b>. Enter your workflows once and compare the real bill — monthly and annual — across all five options.</p>
+    <p class="lede">Zapier bills <b>tasks</b>, Make bills <b>credits</b>, n8n bills <b>executions</b>. Enter your workflows once, with an optional batch size and retry rate, and compare the real bill — monthly and annual — across all five options.</p>
   </section>
 
   <section class="grid">
@@ -52,6 +52,17 @@
         <input type="range" id="s" min="2" max="30" step="1" value="5"></label>
       <label class="field"><span>Runs per workflow / month <output id="o-r"></output></span>
         <input type="range" id="r" min="0" max="1000" step="1" value="500"></label>
+
+      <details class="adv" id="batch">
+        <summary>Batch &amp; retries <span id="batch-sum" class="sum-note">optional</span></summary>
+        <p class="hint">Leave these alone for a one-item workflow. Defaults are 1 item and 0% retries, so the totals stay the same.</p>
+        <label class="field compact"><span><span>Items per run <small>(fan-out)</small></span> <output id="o-i"></output></span>
+          <input type="range" id="items" min="1" max="500" step="1" value="1" aria-describedby="items-hint"></label>
+        <p class="hint" id="items-hint">1 = single item, 50 = a batch of 50 rows. With two or more actions, the first one fetches the batch once and each later action runs once per item on Zapier and Make. A single action runs once per item. n8n and Activepieces still count one run.</p>
+        <label class="field compact"><span>Retry rate <output id="o-ret"></output></span>
+          <input type="range" id="ret" min="0" max="100" step="1" value="0" aria-describedby="retry-hint"></label>
+        <p class="hint" id="retry-hint">Share of runs attempted once more. Zapier and Make replay the failed step only — one extra task or credit per item when that step is in the batch, not the whole workflow. n8n and Activepieces add one full execution per retried run (a redelivery or an execution retry, not an in-node retry inside the same run).</p>
+      </details>
 
       <div class="totals" id="totals"></div>
 
@@ -75,16 +86,26 @@
     <div class="card results" aria-live="polite">
       <div class="res-head"><h2>Monthly cost</h2><span id="winner" class="winner"></span></div>
       <div id="bars" class="bars"></div>
+      <p id="shape" class="shape"></p>
       <table class="tbl">
         <thead><tr><th>Platform</th><th>Usage</th><th>Plan</th><th class="num">/ month</th><th class="num">/ year</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
       <p class="fine" id="fine"></p>
+      <aside class="n8n-kit" aria-label="n8n resources from AutomationBill">
+        <p class="kicker">If you run this on n8n</p>
+        <h3>Make sure a failed run is visible</h3>
+        <p>n8n and Activepieces stay at one run while Zapier and Make bill every row. That gap only helps if a batch that fails halfway shows up. These notes are from AutomationBill, not from the vendors.</p>
+        <div class="kit-links">
+          <a class="kit" href="https://vdokania.gumroad.com/l/xqfpe" target="_blank" rel="noopener noreferrer" data-aff="n8n-checklist"><span class="kit-name">12-Point n8n Silent-Failure Checklist</span><span class="kit-meta free">Free · $0+</span></a>
+          <a class="kit" href="https://vdokania.gumroad.com/l/smgyl" target="_blank" rel="noopener noreferrer" data-aff="n8n-kit"><span class="kit-name">n8n Production Kit</span><span class="kit-meta">$19 Starter · $39 Pro</span></a>
+        </div>
+      </aside>
     </div>
   </section>
 
   <section class="card chart-card">
-    <div class="res-head"><h2>Break-even: cost as your volume grows</h2><span class="muted">at <b id="c-steps"></b> steps per run · log scale · gaps = contact sales</span></div>
+    <div class="res-head"><h2>Break-even: cost as your volume grows</h2><span class="muted" id="c-sub">at 5 steps per run · log scale · gaps = contact sales</span></div>
     <div id="chart" class="chart" role="img" aria-label="Line chart of monthly cost versus runs per month"></div>
     <div id="legend" class="legend"></div>
   </section>
@@ -92,12 +113,12 @@
   <section class="card explain">
     <h2>Why Make and n8n bill so differently</h2>
     <div class="ex-grid">
-      <div><h3>Make — per module action</h3><p>Every module that runs uses a credit, <b>including the trigger</b>. A 10-step scenario run 1,000 times = <b>10,000 credits</b>. Polling triggers burn credits even when nothing new arrives.</p></div>
-      <div><h3>n8n — per workflow run</h3><p>One execution covers the whole workflow, however many steps or items. The same 10-step workflow run 1,000 times = <b>1,000 executions</b>. Self-hosting removes the execution cap entirely.</p></div>
-      <div><h3>Zapier — per action</h3><p>Triggers are free; each successful action is a task. The same workflow = <b>9,000 tasks</b>. Zapier's premium is its 8,000+ app catalogue and ease of use.</p></div>
-      <div><h3>Activepieces — per run</h3><p>Like n8n, a run is one credit regardless of steps. Overage is a flat $0.007/credit, so bills grow smoothly instead of jumping tiers.</p></div>
+      <div><h3>Make — per module action</h3><p>Every module that runs uses a credit, <b>including the trigger</b>. A 10-step scenario run 1,000 times = <b>10,000 credits</b>. A fetch that returns 50 rows bills the fetch once, then every following module once per row. Polling triggers burn credits even when nothing new arrives.</p></div>
+      <div><h3>n8n — per workflow run</h3><p>One execution covers the whole workflow, however many steps or items. The same 10-step workflow run 1,000 times = <b>1,000 executions</b>, even when each run loops over 50 rows. Self-hosting removes the execution cap entirely.</p></div>
+      <div><h3>Zapier — per action</h3><p>Triggers are free; each successful action is a task. The same workflow = <b>9,000 tasks</b>. Actions after a fetch run once per item. Zapier's premium is its 8,000+ app catalogue and ease of use.</p></div>
+      <div><h3>Activepieces — per run</h3><p>Like n8n, a run is one credit regardless of steps or items in that run. Overage is a flat $0.007/credit, so bills grow smoothly instead of jumping tiers.</p></div>
     </div>
-    <p class="muted">Rule of thumb: the more steps per run, the more per-execution pricing (n8n, Activepieces) wins. Tiny 2-step automations are often cheapest on Make Core or Zapier Free.</p>
+    <p class="muted">Rule of thumb: the more steps per run, the more per-execution pricing (n8n, Activepieces) wins. The same is true of a batch: 1,000 runs over 50 rows with 2 actions per row is 100,000 per-item tasks on Zapier, on top of the fetch, and still 1,000 executions on n8n. Tiny 2-step automations are often cheapest on Make Core or Zapier Free.</p>
   </section>
 
   <section class="card faq">
@@ -107,6 +128,7 @@
     <details><summary>How much does self-hosting n8n really cost?</summary><p>The Community Edition is free to license. You pay for a server — roughly $7–31 a month for around 10,000 executions — plus your own time for updates, backups and monitoring. Enter your hourly rate in the calculator to see the true cost.</p></details>
     <details><summary>How does Activepieces bill?</summary><p>Activepieces charges one credit per run regardless of how many steps it has (AI steps cost extra). Plus is $20/month for 10,000 credits, with overage at $0.007 per credit.</p></details>
     <details><summary>How current are these prices?</summary><p>Every price was read from the vendors' pricing pages on 18 December 2026. Vendors change prices often — always confirm on their site before buying.</p></details>
+    <details><summary>How do batches and retries change the bill?</summary><p>Items per run defaults to 1 and the retry rate defaults to 0%, which keeps a simple workflow on the original totals. With more than one action, the first action is the fetch and counts once. Each later action counts once per item on Zapier and Make. n8n Cloud, self-hosted n8n, and Activepieces still charge one execution for the whole run. 1,000 runs that fetch 50 rows and then perform 2 actions per row (4 steps including the trigger) produce 100,000 per-item actions on top of 1,000 fetches. The retry rate is the share of runs attempted once more. Zapier and Make add a replay of the failed step only, including once per item when that step is in the batch. n8n and Activepieces add one full extra execution per retried run. An in-node retry that stays inside a single n8n execution is not added.</p></details>
   </section>
 
   <section class="card sources">
@@ -117,6 +139,6 @@
 </main>
 <footer class="wrap foot">© 2026 AutomationBill · Built for builders comparing automation tools</footer>
 <div id="toast" class="toast" role="status"></div>
-<script src="app.js" defer></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
