@@ -13,5 +13,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["pricing.js", "app.js"]
+  "include": ["pricing.js", "analytics.js", "app.js"]
 }
