@@ -1,3 +1,4 @@
+import { CUSTOMIZE_DEBOUNCE_MS, debounce, gumroadTarget, loadPostHog, trackEvent } from "./analytics.js";
 import { billableUnits, cost, fmtN, shapeSummary, parseShareParams, shareQuery, RUN_MIN, RUN_MAX } from "./pricing.js";
 
 /** @param {string} id */
@@ -224,7 +225,18 @@ function track(ev, props) {
   if (typeof W.va === "function") W.va("event", { name: ev, data: props });
 }
 
+// Fires once the visitor stops adjusting the calculator for ~1.5s.
+const customized = debounce(() => {
+  trackEvent("calculator_customized", {
+    runs_per_month: st.w * st.r,
+    steps_per_run: st.s,
+    items_per_run: st.items,
+    retry_rate: st.retryPct,
+  });
+}, CUSTOMIZE_DEBOUNCE_MS);
+
 async function init() {
+  loadPostHog();
   P = /** @type {import("./pricing.js").PricingData} */ (await (await fetch("pricing-data.json", { cache: "no-cache" })).json());
   /**
    * @param {import("./pricing.js").PlatformId} platform
@@ -241,11 +253,11 @@ async function init() {
   const batch = document.getElementById("batch");
   if (batch instanceof HTMLDetailsElement && (st.items > 1 || st.retryPct > 0)) batch.open = true;
 
-  field("w").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { st.w = +e.target.value; clearPreset(); render(); } });
-  field("s").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { st.s = +e.target.value; clearPreset(); render(); } });
-  field("r").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { st.r = sliderToRuns(+e.target.value); clearPreset(); render(); } });
-  field("items").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { st.items = +e.target.value; clearPreset(); render(); } });
-  field("ret").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { st.retryPct = +e.target.value; clearPreset(); render(); } });
+  field("w").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { customized(); st.w = +e.target.value; clearPreset(); render(); } });
+  field("s").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { customized(); st.s = +e.target.value; clearPreset(); render(); } });
+  field("r").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { customized(); st.r = sliderToRuns(+e.target.value); clearPreset(); render(); } });
+  field("items").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { customized(); st.items = +e.target.value; clearPreset(); render(); } });
+  field("ret").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { customized(); st.retryPct = +e.target.value; clearPreset(); render(); } });
   field("vps").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { st.vps = +e.target.value; render(); } });
   field("hrs").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { st.hrs = +e.target.value; render(); } });
   field("rate").addEventListener("input", (e) => { if (e.target instanceof HTMLInputElement) { st.rate = +e.target.value; render(); } });
@@ -260,6 +272,7 @@ async function init() {
       b.classList.add("on");
       render();
       track("preset", { p: key });
+      trackEvent("preset_selected", { preset_name: key });
     });
   });
   document.querySelectorAll("[data-bill]").forEach((b) => {
@@ -270,12 +283,16 @@ async function init() {
     try { await navigator.clipboard.writeText(location.href); toast("Link copied — your numbers are in the URL"); }
     catch { toast(location.href); }
     track("share");
+    trackEvent("share_link_copied", { url: location.href });
   });
   document.querySelectorAll("[data-aff]").forEach((a) => {
     if (!(a instanceof HTMLAnchorElement)) return;
     a.addEventListener("click", (e) => {
       if (a.getAttribute("href") === "#") e.preventDefault();
       track("affiliate_click", { to: a.dataset.aff || "" });
+      const href = a.href;
+      const target = gumroadTarget(href, a.dataset.aff);
+      if (target) trackEvent("gumroad_link_clicked", { target, url: href });
     });
   });
   $("sources").innerHTML = pricing().meta.sources.map((s) => '<li><a href="' + s.url + '" rel="nofollow noopener" target="_blank">' + s.name + "</a> — " + s.status + ", fetched " + s.fetched + "</li>").join("");
