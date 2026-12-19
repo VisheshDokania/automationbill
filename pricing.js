@@ -273,3 +273,24 @@ export function shareQuery(state) {
     ret: String(state.retryPct),
   }).toString();
 }
+
+/**
+ * Savings of self-hosted n8n versus the most expensive priced cloud option
+ * (Zapier, Make, n8n Cloud, Activepieces) for the current calculator result.
+ * Cloud options that need a sales quote (m == null) are ignored.
+ * @param {{ id: string, name: string, m: number | null }[]} results
+ * @returns {{ kind: "saves" | "costs_more" | "same" | "unknown", compareName: string, compareMonthly: number, selfMonthly: number, monthly: number, annual: number }}
+ */
+export function selfHostSavings(results) {
+  const self = results.find((r) => r.id === "self");
+  const clouds = results.filter((r) => r.id !== "self" && r.m != null);
+  if (!self || self.m == null || clouds.length === 0) {
+    return { kind: "unknown", compareName: "", compareMonthly: 0, selfMonthly: 0, monthly: 0, annual: 0 };
+  }
+  let high = clouds[0];
+  for (const c of clouds) if (/** @type {number} */ (c.m) > /** @type {number} */ (high.m)) high = c;
+  const compareMonthly = /** @type {number} */ (high.m);
+  const monthly = compareMonthly - self.m;
+  const kind = monthly > 0.005 ? "saves" : monthly < -0.005 ? "costs_more" : "same";
+  return { kind, compareName: high.name, compareMonthly, selfMonthly: self.m, monthly, annual: monthly * 12 };
+}
