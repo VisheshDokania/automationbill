@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "build": "tsc -p tsconfig.json --noEmit && rm -rf public && mkdir -p public && cp index.html styles.css app.js analytics.js pricing.js pricing-data.json robots.txt preview-desktop.png public/",
+    "build": "tsc -p tsconfig.json --noEmit && rm -rf public && mkdir -p public && cp index.html styles.css app.js analytics.js pricing.js pricing-data.json robots.txt sitemap.xml preview-desktop.png public/",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {

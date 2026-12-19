@@ -1,5 +1,5 @@
 import { CUSTOMIZE_DEBOUNCE_MS, debounce, gumroadTarget, loadPostHog, trackEvent } from "./analytics.js";
-import { billableUnits, cost, fmtN, shapeSummary, parseShareParams, shareQuery, RUN_MIN, RUN_MAX } from "./pricing.js";
+import { billableUnits, cost, fmtN, shapeSummary, parseShareParams, shareQuery, selfHostSavings, RUN_MIN, RUN_MAX } from "./pricing.js";
 
 /** @param {string} id */
 function $(id) {
@@ -144,8 +144,36 @@ function render() {
   sub += " · log scale · gaps = contact sales";
   $("c-sub").textContent = sub;
   $("chart").setAttribute("aria-label", "Line chart of monthly cost versus runs per month. " + sub);
+  renderSavings(res);
   drawChart(runs);
   syncURL();
+}
+
+/** @param {{ id: string, name: string, m: number | null }[]} res */
+function renderSavings(res) {
+  const nums = document.getElementById("savings-nums");
+  const copy = document.getElementById("savings-copy");
+  if (!nums || !copy) return;
+  const sv = selfHostSavings(res);
+  if (sv.kind === "unknown") {
+    nums.innerHTML = "";
+    copy.textContent = "Enter your workload to compare self-hosted n8n with the cloud options.";
+    return;
+  }
+  const upkeep = st.hrs * st.rate ? ", including " + st.hrs + " h/mo of upkeep at $" + st.rate + "/h" : "";
+  if (sv.kind === "saves") {
+    nums.innerHTML =
+      '<div><b>' + fmt$(sv.monthly) + '</b><span>saved / month</span></div>' +
+      '<div><b>' + fmt$(sv.annual) + '</b><span>saved / year</span></div>';
+    copy.textContent = "Self-hosted n8n (" + fmt$(sv.selfMonthly) + "/mo" + upkeep + ") vs " + sv.compareName + " (" + fmt$(sv.compareMonthly) + "/mo), the most expensive priced cloud option at your settings. Billed " + st.bill + ".";
+  } else if (sv.kind === "costs_more") {
+    nums.innerHTML = '<div><b>' + fmt$(sv.selfMonthly) + '</b><span>self-hosted / month</span></div>' +
+      '<div><b>' + fmt$(sv.compareMonthly) + '</b><span>' + sv.compareName + ' / month</span></div>';
+    copy.textContent = "At these settings self-hosted n8n costs more than " + sv.compareName + " once server and upkeep are counted. Self-hosting pays off more as volume, steps or batch size grow.";
+  } else {
+    nums.innerHTML = '<div><b>' + fmt$(sv.selfMonthly) + '</b><span>self-hosted / month</span></div>';
+    copy.textContent = "At these settings self-hosted n8n costs about the same as " + sv.compareName + ".";
+  }
 }
 
 /** @param {number} cur */
@@ -292,7 +320,10 @@ async function init() {
       track("affiliate_click", { to: a.dataset.aff || "" });
       const href = a.href;
       const target = gumroadTarget(href, a.dataset.aff);
-      if (target) trackEvent("gumroad_link_clicked", { target, url: href });
+      if (target) {
+        const placement = a.dataset.placement;
+        trackEvent("gumroad_link_clicked", placement ? { target, url: href, placement } : { target, url: href });
+      }
     });
   });
   $("sources").innerHTML = pricing().meta.sources.map((s) => '<li><a href="' + s.url + '" rel="nofollow noopener" target="_blank">' + s.name + "</a> — " + s.status + ", fetched " + s.fetched + "</li>").join("");

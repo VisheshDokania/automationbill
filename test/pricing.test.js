@@ -222,7 +222,7 @@ describe("page constraints", () => {
     assert.match(html, /https:\/\/vdokania\.gumroad\.com\/l\/xqfpe/);
     assert.match(html, /https:\/\/vdokania\.gumroad\.com\/l\/smgyl/);
     const links = [...html.matchAll(/<a\b[^>]*gumroad\.com\/l\/[^>]*>/g)].map((m) => m[0]);
-    assert.equal(links.length, 2);
+    assert.equal(links.length, 4);
     for (const tag of links) {
       assert.match(tag, /rel="noopener noreferrer"/);
       assert.match(tag, /target="_blank"/);

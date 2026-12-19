@@ -30,7 +30,7 @@ Both default off (1 item per run, 0% retries), which leaves the original totals 
 - `index.html`, `styles.css`, `app.js` — the site (no build step, no dependencies)
 - `pricing-data.json` — all prices, billing rules and sources
 - `preview-desktop.png` — social preview image
-- `robots.txt`
+- robots.txt, sitemap.xml — crawler rules and the homepage sitemap (copied into public/ by npm run build)
 
 Prices were read from the vendors' pricing pages on 18 December 2026. n8n Cloud prices are converted from EUR. Estimates are labelled on the page. Not affiliated with any vendor.
 

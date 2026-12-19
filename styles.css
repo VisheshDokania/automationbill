@@ -67,3 +67,12 @@ a.kit:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (max-width:900px){.grid{grid-template-columns:1fr}.ex-grid{grid-template-columns:1fr 1fr}.cta-row{grid-template-columns:1fr}
 .bar{grid-template-columns:118px 1fr 78px;font-size:13px}.tbl th:nth-child(3),.tbl td:nth-child(3){display:none}}
 @media (max-width:520px){.ex-grid{grid-template-columns:1fr}.hero{padding-top:26px}.kit-links{grid-template-columns:1fr}}
+.savings-card{margin-top:16px;padding:14px;border:1px solid #1f4b3a;border-radius:12px;background:linear-gradient(180deg,#0f2a20,#101a1a)}
+.savings-card .kicker{margin:0 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--good)}
+.savings-card h3{font-size:15px;margin:0 0 10px;letter-spacing:-.01em}
+.savings-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.savings-nums:empty{display:none}
+.savings-nums div{background:#0d1118;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.savings-nums b{display:block;font-size:20px;color:var(--good);font-variant-numeric:tabular-nums}.savings-nums span{font-size:11px;color:var(--mut)}
+.savings-card .savings-copy{margin:0 0 10px;color:#c3cad8;font-size:13px}
+.savings-card .proof{margin:0;color:#c3cad8;font-size:13px}.savings-card .proof b{color:var(--txt)}
+a.kit-paid{border-color:#3a6b57}
